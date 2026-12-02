@@ -71,11 +71,33 @@ export default function App() {
         }
       }
     } catch (error) {
-      const msg =
+      const code =
+        typeof error === 'object' && error !== null && 'code' in error
+          ? String((error as { code?: unknown }).code)
+          : '';
+      const rawMsg =
         error instanceof Error
           ? error.message
           : 'Login did not complete. Please allow popups and try again.';
-      setAuthError(msg);
+
+      if (code === 'auth/unauthorized-domain' || rawMsg.includes('auth/unauthorized-domain')) {
+        const currentHost =
+          typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        setAuthError(
+          `auth/unauthorized-domain: The current domain (${currentHost}) is not listed in Firebase Authentication Authorized Domains.`
+        );
+      } else if (code === 'auth/popup-blocked' || rawMsg.includes('auth/popup-blocked')) {
+        setAuthError(
+          'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.'
+        );
+      } else if (
+        code === 'auth/popup-closed-by-user' ||
+        rawMsg.includes('auth/popup-closed-by-user')
+      ) {
+        setAuthError('Sign-in popup was closed before completing login. Please try again.');
+      } else {
+        setAuthError(rawMsg);
+      }
     } finally {
       setAuthLoading(false);
     }

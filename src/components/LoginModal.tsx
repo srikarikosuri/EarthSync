@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { FoodRole, PageId } from '../types';
+import firebaseConfig from '../../firebase-applet-config.json';
 
 export interface LoginContext {
   targetPage?: PageId;
@@ -184,9 +185,32 @@ export function LoginModal({
         {authError && (
           <div
             role="alert"
-            className="mb-4 p-3 text-xs text-red-800 bg-red-50 border border-red-200 rounded-lg"
+            className="mb-4 p-3.5 text-xs text-red-900 bg-red-50 border border-red-200 rounded-lg space-y-2"
           >
-            {authError}
+            <p className="font-medium">{authError}</p>
+            {authError.includes('auth/unauthorized-domain') && (
+              <div className="text-[11px] text-red-800 space-y-1.5 pt-1 border-t border-red-200/80">
+                <p>
+                  Add{' '}
+                  <span className="font-mono font-semibold break-all">
+                    {typeof window !== 'undefined' ? window.location.hostname : ''}
+                  </span>{' '}
+                  under{' '}
+                  <span className="font-semibold">
+                    Authentication → Settings → Authorized domains
+                  </span>{' '}
+                  in Firebase Console.
+                </p>
+                <a
+                  href={`https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block font-semibold underline text-red-900 hover:text-red-700"
+                >
+                  Open Firebase Authorized Domains Settings
+                </a>
+              </div>
+            )}
           </div>
         )}
 
