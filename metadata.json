@@ -1,0 +1,8 @@
+{
+  "name": "ReLoop",
+  "description": "Circular resource exchange for FSSAI-verified food sharing, everyday pre-owned goods in INR, and B2B industrial byproduct matching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
